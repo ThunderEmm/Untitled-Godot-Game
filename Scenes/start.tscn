@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d0jdt43ia3sjp"]
+
+[ext_resource type="PackedScene" uid="uid://jpflq241m6l" path="res://Scenes/player.tscn" id="1_r48yj"]
+[ext_resource type="PackedScene" uid="uid://dgb0otj15ysvh" path="res://Meshes/test_level.glb" id="2_r48yj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ewcy1"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_jaeev"]
+sky_material = SubResource("ProceduralSkyMaterial_ewcy1")
+
+[sub_resource type="Environment" id="Environment_u80x2"]
+background_mode = 2
+sky = SubResource("Sky_jaeev")
+tonemap_mode = 2
+
+[node name="Node3D" type="Node3D" unique_id=1101306817]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1606546869]
+environment = SubResource("Environment_u80x2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=80179205]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="test_level" parent="." unique_id=1024021262 instance=ExtResource("2_r48yj")]
+
+[node name="Player" parent="." unique_id=663859522 instance=ExtResource("1_r48yj")]
